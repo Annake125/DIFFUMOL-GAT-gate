@@ -199,7 +199,9 @@ def create_model_and_diffusion(
     notes,
     use_graph=False, # Add
     graph_embed_dim=128, # Add
-    use_lightweight_gate=True,  # 新增这一行
+    use_lightweight_gate=True,  # 已弃用，保留向后兼容
+    gate_mode="lightweight",  # 新增：'lightweight' 或 'hybrid'
+    enable_attention=True,  # 新增：仅当gate_mode='hybrid'时有效
     **kwargs,
 ):
     model = TransformerNetModel(
@@ -212,7 +214,8 @@ def create_model_and_diffusion(
         init_pretrained=use_plm_init,
         use_graph=use_graph, # Add
         graph_embed_dim=graph_embed_dim, # Add
-        use_lightweight_gate=use_lightweight_gate,
+        gate_mode=gate_mode,  # 新增
+        enable_attention=enable_attention,  # 新增
         **kwargs
     )
 

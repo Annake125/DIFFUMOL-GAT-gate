@@ -44,5 +44,7 @@
   "use_graph": true,
   "graph_embed_dim": 128,
   "graph_embed_path": "./hg_embed.pt",
-  "use_lightweight_gate": true
+  "use_lightweight_gate": true,
+  "gate_mode": "lightweight",
+  "enable_attention": true
 }
